@@ -9,7 +9,7 @@ The SPSS R extension bundle ROBMED links to the R package [robmed](https://githu
 
 Before you can install the extension bundle ROBMED, you need to install [R](https://cran.r-project.org/) and the [R plug-in for SPSS](https://github.com/IBMPredictiveAnalytics/R_Essentials_Statistics/releases).  Make sure that you install the version of R that is required for your version of SPSS.
 
-Afterwards download the file `ROBMED.spe` and store it on your local computer.  You can then install the extension bundle:
+Afterwards download the file [`ROBMED.spe`](https://github.com/aalfons/ROBMED-RSPSS/raw/master/ROBMED.spe) and store it on your local computer.  You can then install the extension bundle:
 
 1. From the SPSS menu, select **Extensions > Install Local Extension Bundle...**
 
