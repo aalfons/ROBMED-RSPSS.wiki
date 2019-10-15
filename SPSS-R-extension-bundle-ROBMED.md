@@ -1,5 +1,3 @@
-# About ROBMED
-
 The robust bootstrap test ROBMED for mediation analysis is less sensitive to deviations from model assumptions (such as outliers or heavily tailed distributions) than the standard bootstrap test of Preacher & Hayes ([2004](http://dx.doi.org/10.3758/BF03206553), [2008](http://dx.doi.org/10.3758/BRM.40.3.879)).  ROBMED utilizes the robust MM-regression estimator ([Yohai, 1987](https://projecteuclid.org/euclid.aos/1176350366)) instead of the OLS estimator for regression, and runs bootstrap tests with the fast and robust bootstrap methodology ([Salibián-Barrera & Zamar, 2002](https://projecteuclid.org/euclid.aos/1021379865); [Salibián-Barrera & Van Aelst, 2008](https://doi.org/10.1016/j.csda.2008.05.007)).
 
 The SPSS R extension bundle ROBMED links to the R package [robmed](https://github.com/aalfons/robmed).
@@ -27,3 +25,37 @@ To run the robust boostrap test ROBMED for mediation analysis:
 3. Optionally, you can select one or more **Covariate(s)** (additional control variables).
 
 4. Click **Run**.
+
+
+Other elements of the ROBMED dialog can be used to further customize your analysis.
+
+* **Confidence level**:  Enter an integer between 90 and 99 for the desired confidence level of the bootstrap 
+  confidence interval of the indirect effect.  The default is 95 for a 95% confidence level.
+
+* **Number of bootstrap samples**:  Enter an integer between 1000 and 50000 for the desired number of bootstrap 
+  samples.  The default is 5000 samples.  For lower values, the obtained confidence intervals may not be very 
+  accurate, as the limits are based on percentiles of the bootstrap distribution.
+
+
+Additional options can be entered by clicking on the **Options** button.  This opens a subdialog that allows to customize the MM-estimator of regression as well as the random number generator.
+
+* **Efficiency at the normal distribution**: This allows to set the desired efficiency of the MM-estimator under 
+  normally distributed error terms.  Higher efficiency may increase the bias under deviations such as outliers or 
+  heavily tailed errors, although this bias will still be bounded (unlike OLS estimation, for which the bias can 
+  become arbitrarily large under such deviations from the model assumptions).  Possible values are 80%, 85% (the 
+  default), 90% or 95% efficiency.
+
+* **Maximum number of iterations**:  The computation of the MM-estimator of regression requires an iterative 
+  algorithm.  Enter an integer between 1000 and 1000000 for the maximum number of iterations to be executed in 
+  this algorithm.  If this number of iterations is reached, the algorithm will terminate *without convergence*.  
+  The default is a maximum of 10000 iterations.  In practice, far fewer iterations should be necessary for 
+  convergence.
+
+* **Seed**:  Optionally, enter an integer to be used as seed for the random number generator.  It is important to 
+  note that setting a seed is necessary for reproducibility of results.
+
+* **Version**:  This allows to set the version of the random number generator to be used.  In R version 3.6.0, the 
+  default random number generator was changed slightly, so the purpose of this option is to allow reproducibility 
+  of results obtained with R 3.5.3 or earlier.  Possible values are *Current* (the default) for the random number 
+  generator of the R version currently used, or *Compatibility with R 3.5.3*.  Note that this option has no effect 
+  if R version 3.5.3 or earlier is used.
