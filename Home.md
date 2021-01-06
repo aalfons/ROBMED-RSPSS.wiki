@@ -9,6 +9,8 @@ The SPSS R extension bundle ROBMED links to the R package [robmed](https://githu
 
 Before you can install the extension bundle ROBMED, you need to install [R](https://cran.r-project.org/) and the [R plug-in for SPSS](https://github.com/IBMPredictiveAnalytics/R_Essentials_Statistics/releases).  Make sure that you install the version of R that is required for your version of SPSS.
 
+In R, install the add-on package [robmed](https://github.com/aalfons/robmed). Always make sure that the latest version of the package is installed.
+
 Afterwards download the file [`ROBMED.spe`](https://github.com/aalfons/ROBMED-RSPSS/raw/master/ROBMED.spe) and store it on your local computer.  You can then install the extension bundle:
 
 1. From the SPSS menu, select **Extensions > Install Local Extension Bundle...**
@@ -31,33 +33,19 @@ To run the robust boostrap test ROBMED for mediation analysis:
 
 Other elements of the ROBMED dialog can be used to further customize your analysis.
 
-* **Confidence level**:  Enter an integer between 90 and 99 for the desired confidence level of the bootstrap 
-  confidence interval of the indirect effect.  The default is 95 for a 95% confidence level.
+* **Confidence level**:  Enter an integer between 90 and 99 for the desired confidence level of the bootstrap confidence interval of the indirect effect.  The default is 95 for a 95% confidence level.
 
-* **Number of bootstrap samples**:  Enter an integer between 1000 and 50000 for the desired number of bootstrap 
-  samples.  The default is 5000 samples.  For lower values, the obtained confidence intervals may not be very 
-  accurate, as the limits are based on percentiles of the bootstrap distribution.
+* **Number of bootstrap samples**:  Enter an integer between 1000 and 50000 for the desired number of bootstrap samples.  The default is 5000 samples.  For lower values, the obtained confidence intervals may not be very accurate, as the limits are based on percentiles of the bootstrap distribution.
+
+* **Diagnostic plot of regression weights**:  Check this box to create a diagnostic plot of the weights from the robust regressions. This plot allows to easily detect deviations from normality assumptions such as skewness or heavy tails.
 
 
 Additional options can be entered by clicking on the **Options** button.  This opens a subdialog that allows to customize the MM-estimator of regression as well as the random number generator.
 
-* **Efficiency at the normal distribution**: This allows to set the desired efficiency of the MM-estimator under 
-  normally distributed error terms.  Higher efficiency may increase the bias under deviations such as outliers or 
-  heavily tailed errors, although this bias will still be bounded (unlike OLS estimation, for which the bias can 
-  become arbitrarily large under such deviations from the model assumptions).  Possible values are 80%, 85% (the 
-  default), 90% or 95% efficiency.
+* **Efficiency at the normal distribution**: This allows to set the desired efficiency of the MM-estimator under normally distributed error terms.  Higher efficiency may increase the bias under deviations such as outliers or heavily tailed errors, although this bias will still be bounded (unlike OLS estimation, for which the bias can become arbitrarily large under such deviations from the model assumptions).  Possible values are 80%, 85% (the default), 90% or 95% efficiency.
 
-* **Maximum number of iterations**:  The computation of the MM-estimator of regression requires an iterative 
-  algorithm.  Enter an integer between 1000 and 1000000 for the maximum number of iterations to be executed in 
-  this algorithm.  If this number of iterations is reached, the algorithm will terminate *without convergence*.  
-  The default is a maximum of 10000 iterations.  In practice, far fewer iterations should be necessary for 
-  convergence.
+* **Maximum number of iterations**:  The computation of the MM-estimator of regression requires an iterative algorithm.  Enter an integer between 1000 and 1000000 for the maximum number of iterations to be executed in this algorithm.  If this number of iterations is reached, the algorithm will terminate *without convergence*.  The default is a maximum of 10000 iterations.  In practice, far fewer iterations should be necessary for convergence.
 
-* **Seed**:  Optionally, enter an integer to be used as seed for the random number generator.  It is important to 
-  note that setting a seed is necessary for reproducibility of results.
+* **Seed**:  Optionally, enter an integer to be used as seed for the random number generator.  It is important to note that setting a seed is necessary for reproducibility of results.
 
-* **Version**:  This allows to set the version of the random number generator to be used.  In R version 3.6.0, the 
-  default random number generator was changed slightly, so the purpose of this option is to allow reproducibility 
-  of results obtained with R 3.5.3 or earlier.  Possible values are *Current* (the default) for the random number 
-  generator of the R version currently used, or *Compatibility with R 3.5.3*.  Note that this option has no effect 
-  if R version 3.5.3 or earlier is used.
+* **Version**:  This allows to set the version of the random number generator to be used.  In R version 3.6.0, the default random number generator was changed slightly, so the purpose of this option is to allow reproducibility of results obtained with R 3.5.3 or earlier.  Possible values are *Current* (the default) for the random number generator of the R version currently used, or *Compatibility with R 3.5.3*.  Note that this option has no effect if R version 3.5.3 or earlier is used.
